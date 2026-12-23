@@ -25,6 +25,8 @@ static void clockEntry() {
   CHECK(shows("INVALID TIME"));
   press("*0729#");
   CHECK(mode == MODE_NORMAL && currentHour() == 7 && currentMinute() == 29);
+  run(6000);
+  CHECK(shows("9 RESET"));                // the whole key hint fits on the home screen
 }
 
 static void scheduledDose() {

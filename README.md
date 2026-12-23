@@ -1,71 +1,99 @@
 <a id="top"></a>
 
 <p align="center">
-  <img src="docs/images/banner.webp" alt="MedGuard: a pill box that shows you which drawer to open" width="100%" />
+  <img src="docs/images/banner.webp" alt="MedGuard: a medicine box that lights up the drawer you need" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://github.com/MahmoudNagiubX/medguard/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/medguard/ci.yml?branch=main&style=flat-square&label=checks&logo=githubactions&logoColor=white" alt="Check status" /></a>
-  <img src="https://img.shields.io/badge/status-prototype-BE1820?style=flat-square" alt="status: prototype" />
-  <img src="https://img.shields.io/badge/controller-ESP32-BE1820?style=flat-square&logo=espressif&logoColor=white" alt="controller: ESP32" />
-  <img src="https://img.shields.io/badge/works-offline-BE1820?style=flat-square" alt="works offline" />
+  <img src="https://img.shields.io/badge/IEEE%20SSCS%20Arduino%20Contest-2026%20finalist-BE1820?style=flat-square" alt="2026 IEEE SSCS Arduino Contest finalist" />
+  <img src="https://img.shields.io/badge/controller-ESP32-BE1820?style=flat-square&logo=espressif&logoColor=white" alt="Controller: ESP32" />
+  <img src="https://img.shields.io/badge/code-Arduino-BE1820?style=flat-square&logo=arduino&logoColor=white" alt="Code: Arduino" />
 </p>
 
 <p align="center">
-  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp; <a href="#features"><b>Features</b></a> &nbsp;•&nbsp; <a href="#how-it-works"><b>How it works</b></a> &nbsp;•&nbsp; <a href="#hardware"><b>Hardware</b></a> &nbsp;•&nbsp; <a href="#getting-started"><b>Getting started</b></a> &nbsp;•&nbsp; <a href="#limitations"><b>Limitations</b></a>
+  <a href="#the-contest">The contest</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a> &nbsp;·&nbsp; <a href="#hardware">Hardware</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="#status">Status</a>
 </p>
-
-## Overview
 
 It's easy to take the wrong medicine, or forget whether you took it. MedGuard is a four-drawer box that sounds an alarm at the right time and lights the drawer to open.
 
-It warns you if you open the wrong one, asks how much you took, and keeps count of what's left. It runs by itself, with no phone or internet.
-
-<table>
-  <tr>
-    <td align="center" width="42%">
-      <img src="docs/images/medguard.webp" alt="Red and white wooden box with a small screen, a number keypad and four white drawers" width="100%" /><br />
-      <sub><b>The finished box</b></sub>
-    </td>
-    <td align="center" width="58%">
-      <img src="docs/images/front-panel.webp" alt="Front panel with the lit screen showing the time and next dose, beside a 12-key keypad" width="100%" /><br />
-      <sub><b>Screen and keypad</b></sub>
-    </td>
-  </tr>
-</table>
+- **Guides you.** A green light blinks on the right drawer until you open it.
+- **Catches mistakes.** Opening the wrong drawer turns its light red and plays an error sound.
+- **Keeps count.** You confirm how many you took, and it warns you when a drawer runs low.
+- **Works alone.** It needs no phone and no internet.
 
 > [!IMPORTANT]
 > MedGuard is a student prototype, not a medical device. Don't rely on it for real medicine.
 
-## Features
+## The contest
 
-| Feature | What it does |
-| :--- | :--- |
-| **Timed reminders** | Follows a daily schedule of six doses across four drawers |
-| **Guided drawer** | Blinks a green light on the right drawer until you open it |
-| **Wrong-drawer warning** | Turns that drawer's light red and plays an error sound |
-| **Dose confirmation** | Asks how many you took, then asks you to confirm |
-| **Stock count** | Tracks each drawer, warns at 3 or fewer, and survives a power cut |
-| **Missed doses** | Stops after 2 minutes and leaves the stock unchanged |
+**MedGuard was a finalist in the 2026 IEEE SSCS Arduino Contest**, in the post-secondary category.
+
+<table>
+  <tr>
+    <td valign="middle" width="58%">
+      <img src="docs/images/certificate.webp" alt="Certificate presented to Mahmoud Ahmed Nagiub for being selected as a finalist in the 2026 Post-Secondary IEEE SSCS Arduino Contest" width="100%" />
+    </td>
+    <td valign="middle" width="42%">
+      The <a href="https://sscs.ieee.org/education/sscs-arduino-contest/">SSCS Arduino Contest</a> is a yearly worldwide competition for students, run by the IEEE Solid-State Circuits Society.<br /><br />
+      The 2026 theme was <b>Smart Solutions to Daily Challenges</b>: projects that make daily life smoother, smarter and more sustainable.<br /><br />
+      Each team sent a three-minute video with a live demo and one problem they had solved.
+    </td>
+  </tr>
+</table>
 
 ## How it works
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fde6e7','primaryTextColor':'#1b1f24','primaryBorderColor':'#be1820','lineColor':'#be1820','edgeLabelBackground':'#ffffff'}}}%%
-flowchart TD
-  T[Dose time] --> A[Alarm and green light]
-  A -->|right drawer opened| C[Close the drawer]
-  A -->|wrong drawer opened| W[Red light and error sound]
-  W --> A
-  A -->|2 minutes pass| M[Marked as missed]
-  C --> Q[Enter how many you took]
-  Q --> K[Confirm]
-  K --> S[Stock updated and saved]
-```
+<p align="center">
+  <img src="docs/images/screens.webp" alt="Four MedGuard screens: medicine time, wrong drawer, enter quantity and dose complete" width="100%" /><br />
+  <sub>The real screens, drawn by the firmware with sample names</sub>
+</p>
 
-A drawer has to stay open for 3 seconds to count, so a knock doesn't end the reminder.
+1. **The alarm sounds** at the set time, and the right drawer's light blinks green.
+2. **You open the drawer.** It has to stay open for 3 seconds, so a knock doesn't count.
+3. **You close it and type the amount** on the keypad, then confirm.
+4. **The count is saved,** and it survives a power cut.
 
-### Keypad
+If nobody answers within 2 minutes, the dose is marked as missed and the count stays the same.
+
+## Hardware
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="42%">
+      <img src="docs/images/medguard.webp" alt="The red and white MedGuard box with its screen, keypad and four drawers" width="100%" />
+    </td>
+    <td valign="top" width="58%">
+      <b>ESP32 development board</b><br />Runs everything<br /><br />
+      <b>1.3" SH1106 OLED</b><br />Shows the time, the next dose and what to do<br /><br />
+      <b>4 × 3 keypad</b><br />For the time, the amount and the menus<br /><br />
+      <b>4 push buttons</b><br />Sense whether each drawer is closed<br /><br />
+      <b>4 two-colour lights</b><br />Green for the right drawer, red for a wrong one<br /><br />
+      <b>Passive buzzer</b><br />Alarm and confirmation sounds<br /><br />
+      <a href="docs/wiring.md">Wiring guide</a> &nbsp;·&nbsp; <a href="hardware/enclosure-drawing.pdf">Box drawing</a>
+    </td>
+  </tr>
+</table>
+
+## Try it
+
+### 1. Install the tools
+
+- Arduino IDE 2.x with the `esp32` boards by Espressif, version 3.x
+- Libraries: U8g2 and Keypad
+
+### 2. Upload
+
+1. Clone this repository and open `firmware/MedGuard/MedGuard.ino`.
+2. Choose the **ESP32 Dev Module** board and upload.
+3. Type the time as four digits, such as `0730`, and press `#`.
+4. Press `1` to try a reminder straight away.
+
+The sample names, times and counts are near the top of the sketch.
+
+<details>
+<summary><b>All the keys</b></summary>
+<br />
 
 | Key | On the home screen | During a reminder |
 | :---: | :--- | :--- |
@@ -77,46 +105,9 @@ A drawer has to stay open for 3 seconds to count, so a knock doesn't end the rem
 | `#` | Set the time | Confirm the amount |
 | `*` | | Mute the alarm, or clear the amount |
 
-## Hardware
+</details>
 
-| Part | Used for |
-| :--- | :--- |
-| ESP32 development board | Runs everything |
-| 1.3" SH1106 OLED | Screen |
-| 4 × 3 keypad | Time, amount and menus |
-| 4 push buttons | Sense whether each drawer is closed |
-| 4 two-colour drawer lights | Green for the right drawer, red for a wrong one |
-| Passive buzzer | Alarm and confirmation sounds |
-
-Pin connections are in the [wiring guide](docs/wiring.md), and the box measurements are in the [enclosure drawing](hardware/enclosure-drawing.pdf).
-
-## Built with
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ESP32-BE1820?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32" />
-  <img src="https://img.shields.io/badge/Arduino-BE1820?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino" />
-  <img src="https://img.shields.io/badge/C%2B%2B-BE1820?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-</p>
-
-## Getting started
-
-### 1. Install the tools
-
-| Tool | Version |
-| :--- | :--- |
-| Arduino IDE | 2.x |
-| `esp32` boards by Espressif | 3.x |
-| Libraries | U8g2, Keypad |
-
-### 2. Upload
-
-1. Clone this repository and open `firmware/MedGuard/MedGuard.ino`.
-2. Choose the **ESP32 Dev Module** board and upload.
-3. Type the time as four digits, such as `0730`, and press `#`.
-
-The sample names, times and stock are near the top of the sketch. Press `1` to try a reminder straight away.
-
-### Run the tests
+### 3. Run the tests
 
 The tests run the real sketch on a computer with a pretend screen, keypad and drawers.
 
@@ -126,17 +117,15 @@ g++ -std=c++17 -Itests/stubs tests/test_medguard.cpp -o test_medguard && ./test_
 
 ## Status
 
-| Part | State |
+| | |
 | :--- | :--- |
-| Box, screen and keypad | Built, shown in the photos |
-| Reminder, stock and drawer logic | Passes all 21 automated checks |
-| Reliability over days of use | **Not tested** |
-
-## Limitations
+| **Box, screen and keypad** | Built, shown in the photos |
+| **Reminders, stock and drawers** | Pass all 22 automated checks |
+| **Not tested** | Reliability over days of use |
 
 - **It forgets the time when unplugged.** You set the clock by hand after every power cut.
-- **Two doses can't overlap.** If one comes due while you're answering another, or while a menu is open, its reminder is skipped.
-- **It knows the drawer moved, not what was taken.** The stock count relies on the number you enter.
+- **Two doses can't overlap.** If one comes due while you're answering another, or while a menu is open, it is skipped.
+- **It knows the drawer moved, not what was taken.** The count relies on the number you type.
 - **The schedule is fixed in the code.** Changing it means uploading again.
 
 ---
@@ -144,5 +133,5 @@ g++ -std=c++17 -Itests/stubs tests/test_medguard.cpp -o test_medguard && ./test_
 <p align="center">
   Built by <a href="https://github.com/MahmoudNagiubX"><b>Mahmoud Nagiub</b></a>, Software Engineering student at the Egyptian Chinese University
   <br />
-  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;•&nbsp; <a href="#top">Back to top</a>
+  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;·&nbsp; <a href="#top">Back to top</a>
 </p>

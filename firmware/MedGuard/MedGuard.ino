@@ -734,7 +734,7 @@ void drawNormalScreen() {
   char line1[22];
   char line2[22];
   char line3[22];
-  char line4[22];
+  char line4[24];
 
   snprintf(line1, sizeof(line1), "TIME %02u:%02u:%02u",
            currentHour(), currentMinute(), currentSecond());
