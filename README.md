@@ -50,6 +50,13 @@ It's easy to take the wrong medicine, or forget whether you took it. MedGuard is
 ## How it works
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/reminder-dark.svg" />
+    <img src="docs/animated/reminder-light.svg" alt="At 08:00 the alarm sounds, drawer 2 blinks green and opens, and the new count is saved." width="100%" />
+  </picture>
+</p>
+
+<p align="center">
   <img src="docs/images/screens.webp" alt="Four MedGuard screens: medicine time, wrong drawer, enter quantity and dose complete" width="100%" /><br />
   <sub>The real screens, drawn by the firmware with sample names</sub>
 </p>
@@ -112,13 +119,17 @@ The sample names, times and counts are near the top of the sketch.
 
 </details>
 
-### 3. Run the tests
+<details>
+<summary><b>Run the tests</b></summary>
+<br />
 
 The tests run the real sketch on a computer with a pretend screen, keypad and drawers.
 
 ```bash
 g++ -std=c++17 -Itests/stubs tests/test_medguard.cpp -o test_medguard && ./test_medguard
 ```
+
+</details>
 
 ## Status
 
