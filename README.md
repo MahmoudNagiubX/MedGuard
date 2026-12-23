@@ -25,6 +25,11 @@ It's easy to take the wrong medicine, or forget whether you took it. MedGuard is
 > [!IMPORTANT]
 > MedGuard is a student prototype, not a medical device. Don't rely on it for real medicine.
 
+<p align="center">
+  <img src="docs/images/medguard-desk.webp" alt="The finished MedGuard box on a desk between a laptop and a monitor that show the project" width="100%" /><br />
+  <sub><b>The finished box, with its presentation on both screens</b></sub>
+</p>
+
 ## The contest
 
 **MedGuard was a finalist in the 2026 IEEE SSCS Arduino Contest**, in the post-secondary category.
