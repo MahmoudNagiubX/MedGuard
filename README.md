@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MahmoudNagiubX/medguard/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/medguard/ci.yml?branch=main&style=flat-square&label=checks&logo=githubactions&logoColor=white" alt="Check status" /></a>
+  <a href="https://github.com/MahmoudNagiubX/MedGuard/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/MedGuard/ci.yml?branch=main&style=flat-square&label=checks&logo=githubactions&logoColor=white" alt="Check status" /></a>
   <img src="https://img.shields.io/badge/IEEE%20SSCS%20Arduino%20Contest-2026%20finalist-BE1820?style=flat-square" alt="2026 IEEE SSCS Arduino Contest finalist" />
   <img src="https://img.shields.io/badge/controller-ESP32-BE1820?style=flat-square&logo=espressif&logoColor=white" alt="Controller: ESP32" />
   <img src="https://img.shields.io/badge/code-Arduino-BE1820?style=flat-square&logo=arduino&logoColor=white" alt="Code: Arduino" />
