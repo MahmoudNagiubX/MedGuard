@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this project, please credit it as below."
+type: software
+title: "MedGuard"
+abstract: "An ESP32 medicine box that reminds its user to take each dose and keeps count of the stock."
+authors:
+  - family-names: Nagiub
+    given-names: Mahmoud
+    alias: MahmoudNagiubX
+    affiliation: "Egyptian Chinese University"
+repository-code: "https://github.com/MahmoudNagiubX/MedGuard"
+keywords:
+  - esp32
+  - embedded
+  - medication-reminder
